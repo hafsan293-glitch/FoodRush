@@ -1,0 +1,15 @@
+{
+  "name": "FoodRush",
+  "short_name": "FoodRush",
+  "description": "Fast, fresh food — order online or reserve a table",
+  "start_url": "index.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#17130F",
+  "theme_color": "#17130F",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

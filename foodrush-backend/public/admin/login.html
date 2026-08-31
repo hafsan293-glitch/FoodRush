@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — FoodRush</title>
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <div class="login-wrap">
+    <form class="login-card" id="loginForm">
+      <h1>FoodRush Admin</h1>
+      <div class="sub">Sign in to manage the menu</div>
+      <div class="error-msg" id="errorMsg"></div>
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" id="loginBtn">Log in</button>
+    </form>
+  </div>
+
+  <script>
+    var form = document.getElementById('loginForm');
+    var errorMsg = document.getElementById('errorMsg');
+    var loginBtn = document.getElementById('loginBtn');
+
+    // If already logged in, skip straight to dashboard
+    fetch('/api/auth/me').then(function(r){
+      if(r.ok) window.location.href = '/admin/dashboard';
+    });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      errorMsg.classList.remove('show');
+      loginBtn.textContent = 'Signing in...';
+      loginBtn.disabled = true;
+
+      fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          username: document.getElementById('username').value.trim(),
+          password: document.getElementById('password').value
+        })
+      })
+      .then(function(r){ return r.json().then(function(data){ return {ok: r.ok, data: data}; }); })
+      .then(function(res){
+        if(!res.ok){
+          errorMsg.textContent = res.data.error || 'Login failed';
+          errorMsg.classList.add('show');
+          loginBtn.textContent = 'Log in';
+          loginBtn.disabled = false;
+          return;
+        }
+        window.location.href = '/admin/dashboard';
+      })
+      .catch(function(){
+        errorMsg.textContent = 'Could not reach the server. Is it running?';
+        errorMsg.classList.add('show');
+        loginBtn.textContent = 'Log in';
+        loginBtn.disabled = false;
+      });
+    });
+  </script>
+</body>
+</html>

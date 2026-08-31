@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — FoodRush Admin</title>
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">FoodRush Admin</div>
+    <button class="btn btn-secondary" id="logoutBtn">Log out</button>
+  </div>
+
+  <div class="main">
+    <div class="tabs">
+      <div class="tab active" data-tab="menu">Menu Items</div>
+      <div class="tab" data-tab="orders">Orders <span class="tab-badge" id="ordersBadge" style="display:none;"></span></div>
+      <div class="tab" data-tab="reservations">Reservations <span class="tab-badge" id="reservationsBadge" style="display:none;"></span></div>
+      <div class="tab" data-tab="messages">Contact Messages</div>
+    </div>
+
+    <!-- MENU TAB -->
+    <div id="tab-menu">
+      <div class="page-head">
+        <h2>Menu Items</h2>
+        <button class="btn btn-primary" id="addItemBtn">+ Add Item</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Photo</th><th>Name</th><th>Category</th><th>Price</th><th>Badges</th><th></th></tr>
+        </thead>
+        <tbody id="menuTableBody"></tbody>
+      </table>
+      <div class="empty-state" id="menuEmpty" style="display:none;">No menu items yet — add your first one.</div>
+    </div>
+
+    <!-- ORDERS TAB -->
+    <div id="tab-orders" style="display:none;">
+      <div class="page-head"><h2>Orders</h2></div>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Customer</th><th>Type</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Received</th></tr>
+        </thead>
+        <tbody id="ordersTableBody"></tbody>
+      </table>
+      <div class="empty-state" id="ordersEmpty" style="display:none;">No orders yet.</div>
+    </div>
+
+    <!-- MESSAGES TAB -->
+    <div id="tab-messages" style="display:none;">
+      <div class="page-head"><h2>Contact Messages</h2></div>
+      <table>
+        <thead><tr><th>Name</th><th>Phone</th><th>Message</th><th>Received</th></tr></thead>
+        <tbody id="messagesTableBody"></tbody>
+      </table>
+      <div class="empty-state" id="messagesEmpty" style="display:none;">No messages yet.</div>
+    </div>
+
+    <!-- RESERVATIONS TAB -->
+    <div id="tab-reservations" style="display:none;">
+      <div class="page-head"><h2>Reservations</h2></div>
+      <table>
+        <thead>
+          <tr><th>Customer</th><th>Party</th><th>Date</th><th>Time</th><th>Notes</th><th>Status</th><th>Received</th></tr>
+        </thead>
+        <tbody id="reservationsTableBody"></tbody>
+      </table>
+      <div class="empty-state" id="reservationsEmpty" style="display:none;">No reservations yet.</div>
+    </div>
+  </div>
+
+  <!-- ADD/EDIT MODAL -->
+  <div class="modal-overlay" id="itemModal">
+    <div class="modal">
+      <h3 id="modalTitle">Add Menu Item</h3>
+      <form id="itemForm">
+        <input type="hidden" id="itemId">
+        <img class="img-preview" id="imgPreview">
+        <div class="field">
+          <label>Photo</label>
+          <input type="file" id="itemImage" accept="image/*">
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Name</label>
+            <input type="text" id="itemName" required>
+          </div>
+          <div class="field">
+            <label>Price (Rs)</label>
+            <input type="number" id="itemPrice" min="0" value="0">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Category</label>
+            <select id="itemCategory">
+              <option value="rolls">Rolls & wraps</option>
+              <option value="burgers">Burgers</option>
+              <option value="pizza">Pizza specials</option>
+              <option value="sides">Sides & others</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tag</label>
+            <select id="itemTag">
+              <option value="">None</option>
+              <option value="spicy">Spicy</option>
+              <option value="cheese">Cheese</option>
+              <option value="fresh">Fresh</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea id="itemDesc"></textarea>
+        </div>
+        <div class="checkbox-row">
+          <label><input type="checkbox" id="itemNew"> New</label>
+          <label><input type="checkbox" id="itemSpecial"> Popular / Special</label>
+          <label><input type="checkbox" id="itemSoldOut"> Sold Out</label>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" id="saveItemBtn">Save</button>
+          <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="deleteItemBtn" style="display:none; margin-left:auto;">Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

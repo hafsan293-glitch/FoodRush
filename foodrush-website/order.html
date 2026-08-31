@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="How to order from FoodRush.">
+<meta name="theme-color" content="#17130F">
+<title>Order Now — FoodRush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body data-page="order">
+<div class="lights" aria-hidden="true">
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+  <div class="bulb"></div>
+</div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand-wrap">
+      <img class="logo-badge" data-real="foodrush_logo" alt="FoodRush logo">
+      <div class="brand">FoodRush</div>
+    </a>
+    <nav class="navlinks">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="about.html" data-page="about">About</a>
+      <a href="menu.html" data-page="menu">Menu</a>
+      <a href="specials.html" data-page="specials">Specials</a>
+      <a href="order.html" data-page="order">Order Now</a>
+      <a href="faq.html" data-page="faq">FAQ</a>
+      <a href="contact.html" data-page="contact">Contact</a>
+      <a href="gallery.html" data-page="gallery">Gallery</a>
+      <a href="reservations.html" data-page="reservations">Reserve</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" aria-label="Open cart">&#128722;<span class="cart-count hide">0</span></button>
+      <a class="call-btn" data-tel href="tel:">Call to order</a>
+      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav">
+    <a href="index.html" data-page="home">Home</a>
+    <a href="about.html" data-page="about">About</a>
+    <a href="menu.html" data-page="menu">Menu</a>
+    <a href="specials.html" data-page="specials">Specials</a>
+    <a href="order.html" data-page="order">Order Now</a>
+    <a href="faq.html" data-page="faq">FAQ</a>
+    <a href="contact.html" data-page="contact">Contact</a>
+    <a href="gallery.html" data-page="gallery">Gallery</a>
+    <a href="reservations.html" data-page="reservations">Reserve a Table</a>
+  </div>
+</header>
+
+
+<div class="page-hero">
+  <div class="section-eyebrow reveal">Simple &amp; direct</div>
+  <h1 class="reveal">Order Now</h1>
+  <p class="reveal">We keep ordering simple — one call and your food is on the grill.</p>
+</div>
+
+<section class="section" style="padding-bottom:20px;">
+  <div class="wrap">
+    <div class="order-steps">
+      <div class="step-card reveal"><div class="step-num">1</div><h4>Add to cart</h4><p>Browse the <a href="menu.html" style="color:var(--green);">menu</a> and add items you'd like.</p></div>
+      <div class="step-card reveal"><div class="step-num">2</div><h4>Checkout below</h4><p>Fill in your name, phone, and pickup or delivery.</p></div>
+      <div class="step-card reveal"><div class="step-num">3</div><h4>We call to confirm</h4><p>Our team calls you to confirm the order.</p></div>
+      <div class="step-card reveal"><div class="step-num">4</div><h4>Pay cash, enjoy!</h4><p>Cash on pickup or delivery — hot, fresh food on the way.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="checkout-grid">
+      <div>
+        <h2 style="font-size:22px; margin-bottom:16px; color:var(--yellow);">Your details</h2>
+        <form class="contact-form" id="checkoutForm" style="max-width:none;">
+          <div>
+            <label for="co-name">Name</label>
+            <input type="text" id="co-name" placeholder="Your name" required>
+          </div>
+          <div>
+            <label for="co-phone">Phone</label>
+            <input type="tel" id="co-phone" placeholder="Your phone number" required>
+          </div>
+          <div>
+            <label>Pickup or delivery?</label>
+            <div class="delivery-toggle">
+              <button type="button" class="active" data-delivery="pickup">Pickup</button>
+              <button type="button" data-delivery="delivery">Delivery</button>
+            </div>
+          </div>
+          <div id="addressField">
+            <label for="co-address">Delivery address</label>
+            <input type="text" id="co-address" placeholder="House / street / area">
+          </div>
+          <div>
+            <label>Payment method</label>
+            <div class="delivery-toggle">
+              <button type="button" class="active" data-payment="cash">Cash</button>
+              <button type="button" data-payment="online" id="payOnlineBtn">Pay Online <span class="soon-badge">Coming soon</span></button>
+            </div>
+            <div class="payment-note" id="paymentNote">Online payment (JazzCash/EasyPaisa) is launching soon — for now, please pay cash on pickup or delivery.</div>
+          </div>
+          <div>
+            <label for="co-notes">Notes (optional)</label>
+            <textarea id="co-notes" placeholder="Any special instructions?"></textarea>
+          </div>
+          <div class="error-msg-inline" id="checkoutError" style="display:none; color:var(--red); font-size:13px;"></div>
+          <button type="submit" id="checkoutSubmitBtn">Place Order — Cash on Pickup</button>
+        </form>
+
+        <div class="order-success" id="orderSuccess" style="display:none;">
+          <div class="icon">✅</div>
+          <h3>Order placed!</h3>
+          <p>Thanks — we've got your order. Our team will call you shortly to confirm the details.</p>
+        </div>
+      </div>
+
+      <div class="checkout-summary">
+        <h3>Your Order</h3>
+        <div class="checkout-summary-list" id="checkoutList"></div>
+        <div class="checkout-total"><span>Total</span><span id="checkoutTotal" class="mono">Rs 0</span></div>
+      </div>
+    </div>
+
+    <div class="order-callout reveal" style="margin-top:56px;">
+      <h3>Prefer to just call?</h3>
+      <p>That works too — tap below to call us directly.</p>
+      <div class="hero-cta" style="justify-content:center;">
+        <a class="btn-primary" data-tel href="tel:">Call: <span data-biz="phoneDisplay"></span></a>
+        <a class="btn-ghost" href="menu.html">Browse menu first</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <img class="logo-badge" data-real="foodrush_logo" alt="FoodRush logo" style="margin:0 auto 10px;">
+  <span class="brand">FoodRush</span>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="specials.html">Specials</a>
+    <a href="order.html">Order Now</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="reservations.html">Reserve</a>
+  </div>
+  <div class="social-links">
+    <a href="https://instagram.com/foodrushofficials" target="_blank" rel="noopener" aria-label="Instagram">&#128247;</a>
+    <a href="https://facebook.com/foodrushofficials" target="_blank" rel="noopener" aria-label="Facebook">&#128100;</a>
+    <a data-biz-href="whatsappUrl" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">&#128172;</a>
+  </div>
+  
+  <p><span data-biz="phoneDisplay"></span> &middot; <span data-biz="email"></span></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
